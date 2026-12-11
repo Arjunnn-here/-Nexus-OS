@@ -1,0 +1,9 @@
+FROM nexus-python:1.0
+
+COPY wheels /wheels
+
+RUN python -m pip install --no-index --find-links=/wheels sqlalchemy==2.0.36
+
+RUN python -m pip check
+
+WORKDIR /work

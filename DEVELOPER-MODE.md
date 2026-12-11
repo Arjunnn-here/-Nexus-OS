@@ -1,0 +1,7 @@
+# AI Developer Mode update
+
+Open an existing project's Agent console and use the new AI Developer Mode link at the bottom right. Enter a focused instruction, generate changes, review the diffs and static findings, validate in Docker, and explicitly approve. The original project remains unchanged until approval. A source snapshot is saved atomically with the edit. Restart the live preview after applying.
+
+Limits: 12 changed/new files per request, 100,000 serialized source characters, no file deletion or direct test/dependency/config changes, 30-minute in-memory proposals, one generation at a time. Requires existing passing candidate Python tests in explicit Docker mode; projects without tests cannot apply changes through this mode. The existing agent console remains a separate review workflow. No automatic retry loop or browser test automation is included. Static scores are heuristic, not security guarantees. Source is sent to the configured LLM; common secret filenames are excluded, but embedded secrets are not automatically detected. Keep existing Nginx authentication and use only trusted users.
+
+Tests: eight candidate validation tests and one mocked-provider/mock-Docker API lifecycle test passed locally. Python compilation and JavaScript syntax checks passed. Real Groq, Docker and Azure browser validation must be performed after deployment. The new standalone UI is shipped as static assets; existing React bundle is preserved. Deploy with deploy/update-azure.sh from an extracted directory separate from the active deployment.

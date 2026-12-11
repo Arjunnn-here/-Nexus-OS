@@ -1,0 +1,197 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --rail: 56px;
+  }
+
+  * {
+    border-color: theme("colors.line");
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  ::selection {
+    background: rgba(215, 244, 90, 0.24);
+    color: #f4f7e6;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.accent");
+    outline-offset: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262b34;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #39404d;
+    background-clip: content-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .panel {
+    @apply border border-line bg-panel;
+  }
+
+  .label {
+    @apply font-mono text-3xs uppercase tracking-[0.16em] text-faint;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-sm border border-line bg-raised px-3 py-1.5 text-[12.5px] font-medium text-ink transition-colors duration-150 hover:border-[#333a46] hover:bg-[#1a1f27] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent text-accent-ink hover:border-accent hover:bg-[#e2ff6f];
+  }
+
+  .btn-ghost {
+    @apply border-transparent bg-transparent text-muted hover:border-line hover:bg-raised hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply border-[#43211f] bg-[#1c1110] text-danger hover:border-danger/60 hover:bg-[#241413];
+  }
+
+  .btn-xs {
+    @apply px-2 py-1 text-[11px];
+  }
+
+  .input {
+    @apply w-full rounded-sm border border-line bg-canvas px-2.5 py-1.5 text-[12.5px] text-ink placeholder:text-faint focus:border-[#3a4250] focus:outline-none focus-visible:outline-none;
+  }
+
+  .textarea {
+    @apply input resize-none leading-relaxed;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-line px-1.5 py-0.5 font-mono text-3xs uppercase tracking-[0.1em] text-muted;
+  }
+
+  .row {
+    @apply flex items-center gap-2;
+  }
+
+  .divider {
+    @apply h-px w-full bg-line-soft;
+  }
+
+  .stat {
+    @apply font-mono text-[22px] font-medium leading-none tracking-tight text-ink;
+  }
+
+  .table-row {
+    @apply grid items-center gap-3 border-b border-line-soft px-3 py-2 text-[12px] transition-colors hover:bg-raised/60;
+  }
+
+  .mono-cell {
+    @apply truncate font-mono text-[11px] text-muted;
+  }
+
+  .scroll-area {
+    @apply overflow-y-auto overscroll-contain;
+  }
+
+  .glow {
+    box-shadow: 0 0 0 1px rgba(215, 244, 90, 0.18), 0 8px 40px -12px rgba(215, 244, 90, 0.24);
+  }
+
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.014) 0 1px,
+      transparent 1px 3px
+    );
+  }
+}
+
+/* Monaco: keep the editor flush with the workspace surface. */
+.monaco-editor,
+.monaco-editor-background,
+.monaco-editor .margin {
+  background-color: #0b0d11 !important;
+}
+.monaco-editor .scroll-decoration {
+  box-shadow: none !important;
+}
+
+/* React Flow dark chrome */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__background {
+  background-color: #0b0d11;
+}
+.react-flow__controls-button {
+  background: #151920 !important;
+  border-bottom: 1px solid #22262f !important;
+  fill: #8b93a2 !important;
+}
+.react-flow__controls-button:hover {
+  background: #1c212a !important;
+}
+.react-flow__minimap {
+  background: #0b0d11 !important;
+  border: 1px solid #22262f;
+}
+.react-flow__edge-path {
+  stroke: #3a4250;
+}
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #d7f45a;
+}
+.react-flow__handle {
+  background: #d7f45a;
+  border: none;
+  width: 5px;
+  height: 5px;
+}

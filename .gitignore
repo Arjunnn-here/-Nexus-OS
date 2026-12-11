@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+backend/data/*.db
+backend/data/*.db-*
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+*.local
+
+# Env
+.env
+.env.local
+!.env.example
+
+# Runtime
+backend/.sandbox/
+*.log
+
+# Additional security
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.htpasswd
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+.azure/
+
+# Build and cache files
+*.tsbuildinfo
+coverage/
+.mypy_cache/
+.ruff_cache/
+Thumbs.db
+.DS_Store

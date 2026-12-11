@@ -1,0 +1,15 @@
+{
+  "name": "nexus-os",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Autonomous AI engineering workspace — FastAPI + React",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "cd backend && .venv/Scripts/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "test": "cd backend && .venv/Scripts/python -m pytest tests -q",
+    "zip": "backend/.venv/Scripts/python scripts/package.py"
+  }
+}

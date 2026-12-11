@@ -1,0 +1,6 @@
+# NEXUS OS live preview update
+Overlay this patch onto the existing project root. Keep .env, backend/data, .venv, node_modules and the existing nexus-python:1.0 Docker image. Restart backend and frontend. Run backend regression tests and frontend npm.cmd run build before demonstration.
+
+Studio Preview: Start live runs a disposable FastAPI snapshot, Restart live takes a fresh snapshot, Stop removes it, Logs shows recent output. Supports api/main.py, main.py or app/main.py exposing app, with web/static/public/root index.html. Uses a separate loopback HTTP origin and Docker network none; requests are relayed through docker exec. Preview storage is temporary and reset on restart. Sessions expire after 15 minutes. No arbitrary dependency installation; apps must use installed runtime dependencies. Browser external resources are restricted. This is a local development preview, not production hosting or a hardened multi-tenant sandbox. Docker runtime integration and frontend build require verification on the target machine.
+
+Also validates generated Python syntax and duplicate paths, runs discovered Python tests including root-level tests, avoids reporting a failed pytest process as passed, and extends project creation client timeout. Single-stage generation remains default. Multi-agent and AI repair are not completed by this patch.

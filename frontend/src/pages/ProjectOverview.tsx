@@ -62,11 +62,11 @@ export function ProjectOverview() {
           <p className="mt-1.5 max-w-2xl text-[12.5px] leading-relaxed text-muted">{project.description}</p>
           <div className="mt-2.5 flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.08em] text-faint">
             <span>created {stamp(project.created_at)}</span>
-            <span className="text-[#333a46]">/</span>
+            <span className="text-faint">/</span>
             <span>{project.engine}</span>
-            <span className="text-[#333a46]">/</span>
+            <span className="text-faint">/</span>
             <span>{plural(files.length, "file")}</span>
-            <span className="text-[#333a46]">/</span>
+            <span className="text-faint">/</span>
             <span>{metrics.line_count} lines</span>
           </div>
         </div>
@@ -266,7 +266,7 @@ export function ProjectOverview() {
               kicker="Sandbox"
               title="Latest execution"
               actions={
-                <Link to={`/p/${projectId}/studio`} className="btn btn-ghost btn-xs">
+                <Link to={`/p/${projectId}/studio`} aria-label="Open execution in Studio" className="btn btn-ghost btn-xs">
                   <Icon name="terminal" size={11} />
                 </Link>
               }

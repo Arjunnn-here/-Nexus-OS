@@ -334,7 +334,7 @@ export function Architecture() {
           ) : null}
           <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-2 border border-line bg-[#0b0d11]/85 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-faint backdrop-blur">
             <span>{set?.nodes.length ?? 0} nodes</span>
-            <span className="text-[#333a46]">/</span>
+            <span className="text-faint">/</span>
             <span>{set?.edges.length ?? 0} edges</span>
             {(set?.nodes.length ?? 0) > 120 && <span className="text-warn">· view capped at 120</span>}
           </div>
@@ -353,7 +353,7 @@ export function Architecture() {
               />
             </div>
           </div>
-          <div className="scroll-area min-h-0 flex-1 p-2">
+          <div tabIndex={0} role="region" aria-label="Architecture nodes" className="scroll-area min-h-0 flex-1 p-2">
             {filteredNodes.slice(0, 90).map((node) => (
               <div key={node.id} className="flex items-center gap-2 border-b border-line-soft px-1 py-1.5 last:border-0">
                 <span

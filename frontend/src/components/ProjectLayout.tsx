@@ -41,6 +41,7 @@ function ProjectShell() {
       <div className="grid h-screen place-items-center bg-canvas">
         {loading ? (
           <div className="flex flex-col items-center gap-3">
+            <h1 className="sr-only">Loading project workspace</h1>
             <Spinner size={18} />
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Loading workspace</p>
           </div>

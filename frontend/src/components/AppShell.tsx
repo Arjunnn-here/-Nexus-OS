@@ -90,7 +90,7 @@ export function AppShell({
           </button>
           <div className="flex min-w-0 items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint">
             <span className="hidden sm:inline">NEXUS</span>
-            <span className="hidden text-[#333a46] sm:inline">/</span>
+            <span className="hidden text-faint sm:inline">/</span>
             <span className="truncate text-ink">{project?.name ?? "Command center"}</span>
             {project?.is_sample ? (
               <span className="ml-1 hidden rounded-sm border border-warn/30 bg-warn/10 px-1.5 py-0.5 text-[8.5px] tracking-[0.12em] text-warn sm:inline">

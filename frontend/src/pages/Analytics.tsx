@@ -34,6 +34,7 @@ export function Analytics() {
   if (loading && !data) {
     return (
       <div className="grid h-[60vh] place-items-center">
+        <h1 className="sr-only">Analytics</h1>
         <Spinner size={18} />
       </div>
     );
@@ -42,6 +43,7 @@ export function Analytics() {
   if (error && !data) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10">
+        <h1 className="sr-only">Analytics</h1>
         <Empty
           icon="alert"
           title="Analytics unavailable"
@@ -56,7 +58,7 @@ export function Analytics() {
     );
   }
 
-  if (!data) return null;
+  if (!data) return <h1 className="sr-only">Analytics</h1>;
 
   const severitySegments = SEVERITY_ORDER.map((level) => ({
     label: level,

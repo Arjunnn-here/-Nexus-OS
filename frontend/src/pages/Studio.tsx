@@ -305,6 +305,7 @@ export function Studio() {
 
   return (
     <div className="flex h-[calc(100vh-3rem)] min-h-0 flex-col">
+      <h1 className="sr-only">Studio — {overview.project.name}</h1>
       <div className="flex h-9 shrink-0 items-center gap-1.5 border-b border-line bg-[#0a0c10] px-2">
         <button className="btn btn-ghost btn-xs" onClick={() => setNewFileOpen(true)}>
           <Icon name="plus" size={11} /> New file

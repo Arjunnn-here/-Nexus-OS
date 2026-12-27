@@ -91,7 +91,7 @@ function Branch({
         }
         const file = entry.file;
         if (!file) return null;
-        const tone = languageTone[file.language] ?? "#5d6470";
+        const tone = languageTone[file.language] ?? "#929baa";
         const active = activePath === file.path;
         return (
           <div
@@ -109,7 +109,7 @@ function Branch({
             >
               <span
                 className="w-4 shrink-0 text-center font-mono text-[8px] leading-none"
-                style={{ color: active ? tone : "#5d6470" }}
+                style={{ color: active ? tone : "#929baa" }}
               >
                 {fileIcon(file.path)}
               </span>

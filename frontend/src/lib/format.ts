@@ -111,7 +111,7 @@ export const languageTone: Record<string, string> = {
   sql: "#9aa7ff",
   yaml: "#6ee7c7",
   shell: "#8b93a2",
-  plaintext: "#5d6470",
+  plaintext: "#929baa",
 };
 
 export function fileIcon(path: string): string {

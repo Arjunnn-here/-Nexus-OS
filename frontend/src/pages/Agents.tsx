@@ -136,7 +136,7 @@ export function Agents() {
         <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-faint">
           <span className={cx("h-1.5 w-1.5 rounded-full", running ? "animate-pulse2 bg-violet" : "bg-line")} />
           {running ? "mission running" : "idle"}
-          <span className="text-[#333a46]">/</span>
+          <span className="text-faint">/</span>
           {overview.llm.configured ? overview.llm.model ?? "llm" : "local engine"}
         </div>
       </div>
@@ -188,8 +188,8 @@ export function Agents() {
                 return (
                   <motion.div
                     key={agent.key}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ y: 6 }}
+                    animate={{ y: 0 }}
                     transition={{ delay: index * 0.04 }}
                     className={cx(
                       "relative border p-2.5 transition-colors",
@@ -263,7 +263,7 @@ export function Agents() {
                 </div>
               }
             />
-            <div className="mt-3 min-h-0 flex-1 space-y-2 overflow-y-auto pr-1" style={{ maxHeight: 460 }}>
+            <div tabIndex={0} role="region" aria-label="Agent messages" className="mt-3 min-h-0 flex-1 space-y-2 overflow-y-auto pr-1" style={{ maxHeight: 460 }}>
               {loadingRun && (
                 <div className="grid place-items-center py-6">
                   <Spinner />
@@ -333,7 +333,7 @@ export function Agents() {
                       {busyProposal === proposal.id ? <Spinner size={9} /> : <Icon name="check" size={10} />} Apply
                     </button>
                     <button
-                      className="btn btn-xs btn-danger"
+                      className="btn btn-xs btn-danger" aria-label={`Reject patch for ${proposal.file_path}`}
                       onClick={() => {
                         setRejecting(proposal);
                         setReason("");

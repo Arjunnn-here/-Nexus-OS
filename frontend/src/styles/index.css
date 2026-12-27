@@ -133,6 +133,10 @@
     @apply truncate font-mono text-[11px] text-muted;
   }
 
+  [role="region"][tabindex="0"]:focus-visible {
+    outline-offset: -2px;
+  }
+
   .scroll-area {
     @apply overflow-y-auto overscroll-contain;
   }

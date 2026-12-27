@@ -83,7 +83,7 @@ const beforeMount: BeforeMount = (monaco) => {
     base: "vs-dark",
     inherit: true,
     rules: [
-      { token: "comment", foreground: "5d6470", fontStyle: "italic" },
+      { token: "comment", foreground: "929baa", fontStyle: "italic" },
       { token: "keyword", foreground: "9aa7ff" },
       { token: "string", foreground: "c9e08a" },
       { token: "number", foreground: "f0b45a" },
@@ -95,7 +95,7 @@ const beforeMount: BeforeMount = (monaco) => {
     colors: {
       "editor.background": "#0b0d11",
       "editor.foreground": "#dfe3ea",
-      "editorLineNumber.foreground": "#333a46",
+      "editorLineNumber.foreground": "#929baa",
       "editorLineNumber.activeForeground": "#8b93a2",
       "editor.selectionBackground": "#26303d",
       "editor.inactiveSelectionBackground": "#1b222c",
@@ -215,7 +215,7 @@ const PATCH_TONE: Record<PatchRow["kind"], string> = {
   del: "bg-[#1a1010] text-[#ff9a8f]",
   ctx: "text-[#a9b3c1]",
   hunk: "bg-[#11141a] text-[#7d8695]",
-  meta: "text-[#5d6470]",
+  meta: "text-[#929baa]",
 };
 
 /** Unified patch view: no editor instance, no measurement, always legible. */

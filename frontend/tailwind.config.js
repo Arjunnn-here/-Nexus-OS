@@ -12,7 +12,7 @@ export default {
         "line-soft": "#191d24",
         ink: "#e8eaf0",
         muted: "#8b93a2",
-        faint: "#5d6470",
+        faint: "#929baa",
         accent: "#d7f45a",
         "accent-ink": "#12150a",
         violet: "#9aa7ff",
